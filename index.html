@@ -170,7 +170,7 @@ async function load(){
     const s=JSON.stringify(j.cartas);
     if(s!==sig){sig=s;rows=j.cartas||[];render();}
     fillMine();
-  }catch(e){if(!rows.length)$('count').textContent='No se pudieron cargar las cartas. Intenta recargar.'}
+  }catch(e){if(!rows.length)$('count').textContent='No se pudieron cargar las cartas: '+(e.message||'intenta recargar.')}
 }
 load();
 setInterval(()=>{if(!document.hidden&&!saving)load()},15000);
@@ -188,7 +188,7 @@ $('f').addEventListener('submit',async e=>{
     if(!r.ok)throw new Error(j.error);
     filled=true;$('save').textContent='Actualizar mi carta';msg('¡Listo! Tu carta quedó guardada. 🎁');
     saving=false;await load();
-  }catch(err){msg(err.message==='lleno'?'Ya no caben más cartas.':'No se pudo guardar. Intenta de nuevo.')}
+  }catch(err){msg(err.message==='lleno'?'Ya no caben más cartas.':'No se pudo guardar: '+(err.message||'intenta de nuevo.'))}
   saving=false;$('save').disabled=false;
 });
 }
