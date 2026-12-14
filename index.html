@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deseos de Navidad</title>
+<meta name="description" content="Escribe tu carta con hasta 3 regalos y mira las cartas del grupo.">
+<meta name="theme-color" content="#b3121f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpolygon points='20,3 8,22 13,22 5,34 35,34 27,22 32,22' fill='%230f4d33'/%3E%3Ccircle cx='20' cy='4' r='3' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#b3121f;--pine:#0f4d33;--gold:#f2c14e;--bg:#fbf7f2;--card:#fff;--ink:#1c1412;--mute:#6b5d57;--line:#eadfd5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--red);color:#fff;padding:28px 0 0;overflow:hidden}
+header h1{font-size:clamp(38px,11vw,52px)}
+header p{margin:10px 0 0;opacity:.92;max-width:34ch}
+.scene{display:block;width:100%;height:auto;margin-top:18px}
+@keyframes tw{50%{opacity:.25}}
+.star{animation:tw 2.4s ease-in-out infinite}
+
+.mine{padding:6px 20px 8px}
+.mine h2{font-size:30px;margin:8px 0 14px}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gift{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center}
+.gift b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pine);color:#fff;font-size:15px}
+button{font:inherit;font-weight:700;min-height:50px;border:0;border-radius:14px;background:var(--pine);color:#fff;cursor:pointer;font-size:17px}
+button:disabled{opacity:.6}
+.msg{min-height:1.3em;margin:0;font-size:14px;color:var(--mute)}
+
+.all{padding:26px 20px 56px}
+.all h2{font-size:30px;margin-bottom:4px}
+.count{color:var(--mute);margin:0 0 14px;font-size:15px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 16px;padding-top:18px;align-items:start}
+.empty{grid-column:1/-1;color:var(--mute);text-align:center;padding:26px 10px;border:1.5px dashed var(--line);border-radius:18px}
+
+.env{--paper:#fffaf3;--flap:#f3e7d7;--r:-1.5deg;position:relative;background:var(--paper);border:6px solid transparent;border-image:repeating-linear-gradient(135deg,#b3121f 0 12px,var(--paper) 12px 20px,#0f4d33 20px 32px,var(--paper) 32px 40px) 6;box-shadow:0 10px 24px -12px rgba(60,20,10,.45);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:margin .6s cubic-bezier(.5,0,.3,1);animation:float 4.6s ease-in-out infinite}
+.env:nth-child(even){--r:1.5deg;animation-delay:-2.3s;animation-duration:5.3s}
+.env:nth-child(3n){animation-delay:-1.2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-7px) rotate(var(--r))}}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.env.me{box-shadow:0 0 0 3px var(--gold),0 10px 24px -12px rgba(60,20,10,.45)}
+.env.open{grid-column:1/-1;margin-top:56px;animation:none;transform:none}
+.flap{position:relative;z-index:2;height:54px;background:var(--flap);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 0 rgba(0,0,0,.08));transform-origin:top;transition:transform .65s cubic-bezier(.5,0,.3,1)}
+.env.open .flap{transform:perspective(700px) rotateX(180deg)}
+.seal{position:absolute;z-index:3;left:50%;top:32px;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e4505b,#8c0d18 70%);color:#fde9c8;display:grid;place-items:center;font:18px/1 "DM Serif Display",serif;box-shadow:0 3px 6px rgba(0,0,0,.3),inset 0 0 0 4px rgba(0,0,0,.12);transition:transform .35s ease-in,opacity .35s ease-in}
+.env.open .seal{transform:translateX(-50%) scale(1.7) rotate(25deg);opacity:0}
+.env:not(.open):hover .seal{transform:translateX(-50%) scale(1.08)}
+.stamp{position:absolute;top:62px;right:8px;width:32px;height:40px;background:#fff;padding:3px;outline:2px dashed #b3121f;outline-offset:-3px;transform:rotate(4deg)}
+.stamp svg{display:block;width:100%;height:100%}
+.ebody{padding:30px 12px 14px}
+.env h3{margin:0 36px 0 0;font:20px/1.1 "DM Serif Display",serif;overflow-wrap:anywhere}
+.env.open h3{margin-bottom:4px}
+.env h3 small{font:400 13px "DM Sans",sans-serif;color:var(--mute)}
+.letter{background:#fff;border-radius:4px;box-shadow:0 8px 18px -8px rgba(0,0,0,.45);padding:0 16px;margin-top:0;max-height:0;opacity:0;overflow:hidden;transform:translateY(28px) scale(.96);transition:max-height .7s .3s ease,opacity .35s .35s,transform .7s .3s cubic-bezier(.2,.9,.3,1.25),padding .4s .3s,margin .4s .3s}
+.env.open .letter{max-height:700px;opacity:1;transform:none;padding:12px 16px;margin-top:12px}
+.letter ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.letter li{font:600 20px/1.25 Caveat,cursive;padding:6px 0 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;display:flex;gap:10px}
+.letter li b{color:#b3121f;flex:none}
+.letter .none{font:500 19px Caveat,cursive;color:var(--mute);margin:0}
+.tip{position:absolute;z-index:6;left:50%;top:-12px;transform:translate(-50%,-100%);background:#0f4d33;color:#fff;font:700 13px "DM Sans",sans-serif;white-space:nowrap;padding:7px 12px;border-radius:10px;box-shadow:0 6px 14px -6px rgba(0,0,0,.4);animation:tipin .5s .6s both;pointer-events:none}
+.tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:#0f4d33;transform:translateX(-50%) rotate(45deg)}
+@keyframes tipin{from{opacity:0;transform:translate(-50%,-80%)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Deseos de Navidad</h1>
+    <p>Escribe tu nombre y hasta 3 regalos que te gustaría recibir. Todos son opcionales.</p>
+  </div>
+  <svg class="scene" viewBox="0 0 400 170" aria-hidden="true">
+    <g fill="#fff" opacity=".85"><circle class="star" cx="40" cy="22" r="2"/><circle class="star" cx="350" cy="30" r="2.4" style="animation-delay:.8s"/><circle class="star" cx="300" cy="12" r="1.6" style="animation-delay:1.4s"/><circle class="star" cx="90" cy="60" r="1.6" style="animation-delay:.4s"/></g>
+    <polygon points="200,18 150,92 172,92 132,140 268,140 228,92 250,92" fill="#0f4d33"/>
+    <polygon points="200,6 204,16 214,16 206,22 209,32 200,26 191,32 194,22 186,16 196,16" fill="#f2c14e"/>
+    <g fill="#f2c14e"><circle cx="178" cy="80" r="4"/><circle cx="222" cy="104" r="4"/><circle cx="168" cy="126" r="4"/><circle cx="236" cy="130" r="4"/></g>
+    <g fill="#fff"><circle cx="205" cy="62" r="3.5"/><circle cx="190" cy="112" r="3.5"/></g>
+    <rect x="190" y="140" width="20" height="14" fill="#5a3a22"/>
+    <rect x="70" y="118" width="46" height="36" fill="#0f4d33"/><rect x="89" y="118" width="8" height="36" fill="#f2c14e"/><rect x="66" y="112" width="54" height="10" fill="#0b3a27"/>
+    <rect x="282" y="126" width="40" height="28" fill="#fff"/><rect x="298" y="126" width="8" height="28" fill="#b3121f" opacity=".5"/><rect x="278" y="120" width="48" height="9" fill="#f4ece4"/>
+    <rect x="328" y="134" width="28" height="20" fill="#f2c14e"/><rect x="339" y="134" width="6" height="20" fill="#0f4d33"/>
+    <rect x="0" y="154" width="400" height="16" fill="#fbf7f2"/>
+  </svg>
+</header>
+
+<section class="mine wrap">
+  <h2>Mi carta</h2>
+  <form id="f">
+    <label>Tu nombre<input id="nombre" autocomplete="given-name" maxlength="40" placeholder="Ej: Diego" required></label>
+    <div class="gift"><b>1</b><input id="g0" maxlength="120" placeholder="Regalo 1 (opcional)" aria-label="Regalo 1"></div>
+    <div class="gift"><b>2</b><input id="g1" maxlength="120" placeholder="Regalo 2 (opcional)" aria-label="Regalo 2"></div>
+    <div class="gift"><b>3</b><input id="g2" maxlength="120" placeholder="Regalo 3 (opcional)" aria-label="Regalo 3"></div>
+    <button id="save" type="submit">Guardar mi carta</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+</section>
+
+<section class="all wrap">
+  <h2>Las cartas del grupo</h2>
+  <p class="count" id="count">Cargando…</p>
+  <div class="list" id="list"></div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=t=>$('msg').textContent=t;
+const STAMP='<svg viewBox="0 0 38 48" aria-hidden="true"><rect width="38" height="48" fill="#b3121f"/><polygon points="19,7 9,24 14,24 7,35 31,35 24,24 29,24" fill="#0f4d33"/><circle cx="19" cy="6" r="2.5" fill="#f2c14e"/><rect x="17" y="35" width="4" height="4" fill="#5a3a22"/><text x="19" y="46" font-size="6" text-anchor="middle" fill="#fff" font-family="sans-serif">2026</text></svg>';
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+let key=store.get('cartaKey');
+if(!key){key=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)+Math.random().toString(36).slice(2));store.set('cartaKey',key)}
+let myPid=null,rows=[],filled=false,saving=false;
+const opened=new Set();
+let tipSeen=store.get('tipVisto')==='1';
+
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(key)).then(b=>{
+  myPid=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);
+  render();fillMine();
+}).catch(()=>{});
+
+function render(){
+  $('count').textContent=rows.length?(rows.length===1?'1 persona ya escribió su carta':rows.length+' personas ya escribieron su carta'):'';
+  if(!rows.length){$('list').innerHTML='<div class="empty">Nadie ha escrito todavía. ¡Sé el primero!</div>';return}
+  $('list').innerHTML=rows.map(r=>{
+    const n=String(r.nombre||'Sin nombre');
+    const g=(Array.isArray(r.regalos)?r.regalos:[]).filter(x=>String(x||'').trim());
+    const op=opened.has(r.pid),me=r.pid===myPid;
+    return `<article class="env${me?' me':''}${op?' open':''}" data-id="${esc(r.pid)}" tabindex="0" role="button" aria-expanded="${op}"><div class="flap"></div><span class="seal">${esc(n.trim()[0]?.toUpperCase()||'?')}</span><span class="stamp">${STAMP}</span><div class="ebody"><h3>${esc(n)}${me?' <small>(tú)</small>':''}</h3><div class="letter">${g.length?'<ol>'+g.map((x,i)=>`<li><b>${i+1}.</b><span>${esc(x)}</span></li>`).join('')+'</ol>':'<p class="none">Sin regalos pedidos, ¡lo que sea con cariño!</p>'}</div></div></article>`;
+  }).join('');
+  if(!tipSeen){const f=$('list').querySelector('.env:not(.open)');if(f){const t=document.createElement('span');t.className='tip';t.textContent='Toca para abrir';f.appendChild(t)}}
+}
+
+function fillMine(){
+  if(filled||!myPid)return;
+  const r=rows.find(x=>x.pid===myPid);
+  if(!r)return;
+  filled=true;
+  if(document.activeElement?.tagName==='INPUT')return;
+  $('nombre').value=r.nombre||'';
+  (r.regalos||[]).forEach((x,i)=>{if($('g'+i))$('g'+i).value=x||''});
+  $('save').textContent='Actualizar mi carta';
+}
+
+const toggle=el=>{
+  if(!tipSeen){tipSeen=true;store.set('tipVisto','1');document.querySelectorAll('.tip').forEach(t=>t.remove())}
+  const o=!el.classList.contains('open');
+  el.classList.toggle('open',o);el.setAttribute('aria-expanded',o);
+  o?opened.add(el.dataset.id):opened.delete(el.dataset.id);
+};
+$('list').addEventListener('click',e=>{const el=e.target.closest('.env');if(el)toggle(el)});
+$('list').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target.closest('.env');if(el){e.preventDefault();toggle(el)}});
+
+let sig='';
+async function load(){
+  try{
+    const r=await fetch('/api/cartas',{cache:'no-store'});
+    const j=await r.json();
+    if(!r.ok)throw new Error(j.error);
+    const s=JSON.stringify(j.cartas);
+    if(s!==sig){sig=s;rows=j.cartas||[];render();}
+    fillMine();
+  }catch(e){if(!rows.length)$('count').textContent='No se pudieron cargar las cartas. Intenta recargar.'}
+}
+load();
+setInterval(()=>{if(!document.hidden&&!saving)load()},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const nombre=$('nombre').value.trim();
+  if(!nombre){msg('Escribe tu nombre primero.');$('nombre').focus();return}
+  const regalos=[0,1,2].map(i=>$('g'+i).value.trim());
+  saving=true;$('save').disabled=true;msg('Guardando…');
+  try{
+    const r=await fetch('/api/cartas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,nombre,regalos})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error);
+    filled=true;$('save').textContent='Actualizar mi carta';msg('¡Listo! Tu carta quedó guardada. 🎁');
+    saving=false;await load();
+  }catch(err){msg(err.message==='lleno'?'Ya no caben más cartas.':'No se pudo guardar. Intenta de nuevo.')}
+  saving=false;$('save').disabled=false;
+});
+}
+</script>
+</body>
+</html>
